@@ -1,0 +1,189 @@
+/* ===== Couleurs et polices =====
+   Inspiration : portfolio de développeur, bleu nuit et un accent bleu vif. */
+:root {
+  --fond: #07101f;
+  --carte: #0f1d33;
+  --bord: #1d2d48;
+  --texte: #e6ecf5;
+  --doux: #93a3bc;
+  --bleu: #2f7bf6;         /* l'accent principal */
+  --bleu-clair: #5b9bff;
+  --titre: "Poppins", system-ui, sans-serif;
+  --corps: "Inter", system-ui, sans-serif;
+  --largeur: 1140px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--fond); color: var(--texte); font-family: var(--corps); line-height: 1.65; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+h1, h2, h3 { font-family: var(--titre); color: #fff; line-height: 1.2; }
+.bleu { color: var(--bleu-clair); }
+.centre { text-align: center; }
+svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ===== Navigation (posée sur le bandeau d'accueil) ===== */
+.nav {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  max-width: var(--largeur); margin: 0 auto; padding: 1.4rem 1.5rem;
+}
+.logo { font-family: var(--titre); font-weight: 700; font-size: 1.15rem; line-height: 1.15; display: inline-block; }
+.logo small { display: block; font-family: var(--corps); font-weight: 600; font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--doux); }
+.liens { display: flex; gap: 2rem; font-size: 0.92rem; font-weight: 500; }
+.liens a { color: #d5deeb; padding-bottom: 0.3rem; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; }
+.liens a:hover { color: #fff; }
+.liens a.actif { color: #fff; border-bottom-color: var(--bleu); }
+
+/* ===== Boutons ===== */
+.boutons { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.8rem; }
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 0.95rem; padding: 0.8rem 1.4rem; border-radius: 8px; transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn svg { width: 18px; height: 18px; }
+.btn-bleu { background: var(--bleu); color: #fff; }
+.btn-bleu:hover { background: var(--bleu-clair); }
+.btn-contour { border: 1.5px solid rgba(255, 255, 255, 0.35); color: #fff; background: rgba(7, 16, 31, 0.35); }
+.btn-contour:hover { border-color: #fff; }
+.btn-petit { padding: 0.6rem 1.15rem; font-size: 0.9rem; }
+
+/* ===== 1. Accueil : grand bandeau avec la photo à droite ===== */
+.hero {
+  position: relative; overflow: hidden;
+  /* Photo de Kinshasa et du fleuve Congo, assombrie pour que le texte reste lisible */
+  background: url("images/kinshasa.jpg") center 92% / cover no-repeat;
+}
+.hero::before { /* voile sombre uniforme sur la photo */
+  content: ""; position: absolute; inset: 0; background: rgba(5, 12, 26, 0.55);
+}
+.hero-contenu {
+  position: relative; z-index: 1;
+  max-width: var(--largeur); margin: 0 auto; padding: 8rem 1.5rem 4rem;
+  display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 2rem;
+}
+.bonjour { color: #a9cbff; font-weight: 600; margin-bottom: 0.6rem; }
+.hero h1 { font-size: clamp(2.3rem, 5vw, 3.6rem); font-weight: 700; }
+.role { display: block; margin-top: 0.3rem; font-size: 0.72em; font-weight: 600; color: #fff; }
+.intro { color: #c4cfdf; margin-top: 1.2rem; max-width: 30rem; font-size: 1.05rem; }
+.outils-titre { margin-top: 2.6rem; color: var(--doux); font-size: 0.85rem; }
+.outils { list-style: none; display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 0.7rem; }
+.outils li { font-family: var(--titre); font-weight: 600; font-size: 1.05rem; color: #dfe7f3; opacity: 0.85; }
+
+/* La photo se fond dans le décor, comme sur le modèle */
+.hero-photo { position: relative; align-self: end; }
+.hero-photo img {
+  position: relative; width: 100%; max-width: 440px; height: auto; margin-left: auto; aspect-ratio: 1; object-fit: cover;
+  border-radius: 18px; border: 3px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* ===== Sections ===== */
+.section { max-width: var(--largeur); margin: 0 auto; padding: 5rem 1.5rem 1rem; }
+.etiquette { color: var(--bleu-clair); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.6rem; }
+.section h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; }
+.texte { color: var(--doux); margin-top: 1rem; max-width: 36rem; }
+
+/* ===== 2. À propos ===== */
+.apropos { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3.5rem; align-items: center; }
+.apropos .btn { margin-top: 1.8rem; }
+.atouts { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem 1.5rem; margin-top: 1.6rem; font-size: 0.93rem; }
+.atouts li { display: flex; align-items: center; gap: 0.6rem; }
+.puce { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--bleu-clair); position: relative; flex: none; }
+.puce::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--bleu-clair); }
+.fiche { background: var(--carte); border: 1px solid var(--bord); border-radius: 14px; padding: 0.5rem 1.6rem; }
+.ligne { display: flex; gap: 1rem; align-items: center; padding: 1.1rem 0; }
+.ligne:not(:last-child) { border-bottom: 1px solid var(--bord); }
+.ligne .cle { color: #fff; font-weight: 600; font-size: 0.93rem; }
+.ligne p:not(.cle), .ligne a { color: var(--doux); font-size: 0.9rem; word-break: break-word; }
+.ligne a:hover { color: var(--bleu-clair); }
+.icone { flex: none; width: 42px; height: 42px; display: grid; place-items: center; color: var(--bleu-clair); }
+.icone svg { width: 26px; height: 26px; }
+
+/* ===== 3. Compétences ===== */
+.grille-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-top: 2.5rem; }
+.service { background: var(--carte); border: 1px solid var(--bord); border-radius: 14px; padding: 1.6rem; transition: border-color 0.2s, transform 0.2s; }
+.service:hover { border-color: var(--bleu); transform: translateY(-3px); }
+.service .icone { width: auto; height: auto; justify-content: start; margin-bottom: 1rem; }
+.service .icone svg { width: 34px; height: 34px; }
+.service h3 { font-size: 1.02rem; margin-bottom: 0.5rem; }
+.service p { color: var(--doux); font-size: 0.9rem; }
+
+/* ===== 4. Projets ===== */
+.entete-projets { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.4rem; }
+.voir-tout { color: var(--bleu-clair); font-weight: 600; font-size: 0.9rem; }
+.voir-tout:hover { color: #fff; }
+.projet-phare { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2.5rem; align-items: center; background: var(--carte); border: 1px solid var(--bord); border-radius: 16px; padding: 1.6rem; }
+.capture { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--bord); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45); }
+.capture img { transition: transform 0.4s; }
+.capture:hover img { transform: scale(1.03); }
+.badge { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.78rem; font-weight: 600; color: #4ade80; background: rgba(74, 222, 128, 0.1); border: 1px solid rgba(74, 222, 128, 0.3); padding: 0.2rem 0.7rem; border-radius: 99px; }
+.point { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; }
+.phare-texte h3 { font-size: 1.8rem; margin-top: 0.8rem; }
+.sous { color: var(--bleu-clair); font-weight: 600; margin: 0.2rem 0 0.9rem; }
+.phare-texte > p:not(.sous):not(.techno) { color: var(--doux); font-size: 0.95rem; }
+.chiffres { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; margin-top: 1.3rem; }
+.chiffres li { background: var(--fond); border: 1px solid var(--bord); border-radius: 10px; padding: 0.7rem 0.8rem; }
+.chiffres strong { display: block; font-family: var(--titre); font-size: 1.3rem; color: #fff; }
+.chiffres span { color: var(--doux); font-size: 0.78rem; line-height: 1.3; display: block; }
+.techno { color: var(--doux); font-size: 0.83rem; margin-top: 1rem; }
+.phare-texte .boutons { margin-top: 1.3rem; }
+
+.grille-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 1.2rem; }
+.projet { background: var(--carte); border: 1px solid var(--bord); border-radius: 14px; overflow: hidden; transition: border-color 0.2s, transform 0.2s; }
+.projet:hover { border-color: var(--bleu); transform: translateY(-3px); }
+.projet img { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; object-position: top; border-bottom: 1px solid var(--bord); }
+.projet div { padding: 1rem 1.2rem 1.2rem; }
+.projet h3 { font-size: 1rem; }
+.projet p { color: var(--bleu-clair); font-size: 0.83rem; margin-top: 0.2rem; }
+
+/* ===== 5. Parcours ===== */
+.frise { list-style: none; max-width: 680px; margin: 2.5rem auto 0; border-left: 2px solid var(--bord); }
+.frise li { position: relative; display: grid; grid-template-columns: 8rem 1fr; gap: 1.2rem; padding: 0.9rem 0 0.9rem 1.8rem; }
+.frise li::before { content: ""; position: absolute; left: -7px; top: 1.3rem; width: 12px; height: 12px; border-radius: 50%; background: var(--bleu); box-shadow: 0 0 0 4px rgba(47, 123, 246, 0.2); }
+.annee { font-family: var(--titre); font-weight: 600; color: var(--bleu-clair); }
+.frise h3 { font-size: 1.02rem; }
+.frise p { color: var(--doux); font-size: 0.9rem; }
+
+/* ===== 6. Contact : bandeau plein, comme « Let's work together » ===== */
+.contact {
+  position: relative; margin-top: 5rem; padding: 5rem 1.5rem; text-align: center;
+  /* Coucher de soleil sur le fleuve Congo, assombri pour la lisibilité */
+  background: url("images/fleuve.jpg") center 60% / cover no-repeat;
+}
+.contact::before { content: ""; position: absolute; inset: 0; background: rgba(5, 12, 26, 0.45); }
+.contact > * { position: relative; }
+.contact h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); }
+.contact p { color: #c4cfdf; margin: 0.8rem auto 1.8rem; max-width: 32rem; }
+
+/* ===== Pied de page ===== */
+.pied { max-width: var(--largeur); margin: 0 auto; padding: 1.6rem 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; color: var(--doux); font-size: 0.85rem; }
+.reseaux { display: flex; gap: 0.6rem; }
+.reseaux a { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--bord); display: grid; place-items: center; color: #fff; transition: background 0.2s, border-color 0.2s; }
+.reseaux a:hover { background: var(--bleu); border-color: var(--bleu); }
+.reseaux svg { width: 18px; height: 18px; }
+
+/* ===== Tablettes ===== */
+@media (max-width: 900px) {
+  .liens { display: none; }
+  .hero-contenu { grid-template-columns: 1fr; text-align: center; padding-top: 6.5rem; }
+  .hero-photo { order: -1; }
+  .hero-photo img { margin: 0 auto; max-width: 320px; }
+  .intro { margin-left: auto; margin-right: auto; }
+  .boutons, .outils { justify-content: center; }
+  .apropos, .projet-phare { grid-template-columns: 1fr; }
+  .grille-4 { grid-template-columns: 1fr 1fr; }
+  .grille-3 { grid-template-columns: 1fr 1fr; }
+}
+/* ===== Téléphones ===== */
+@media (max-width: 560px) {
+  .nav { padding: 1rem 1.1rem; }
+  .hero-contenu, .section { padding-left: 1.1rem; padding-right: 1.1rem; }
+  .atouts, .grille-4, .grille-3 { grid-template-columns: 1fr; }
+  .chiffres { grid-template-columns: 1fr; }
+  .frise li { grid-template-columns: 1fr; gap: 0.1rem; }
+  .pied { flex-direction: column; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  html { scroll-behavior: auto; }
+}
